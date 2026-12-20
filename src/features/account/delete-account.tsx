@@ -6,26 +6,31 @@ import { useAuth } from "@/lib/auth";
 import { useResource } from "@/lib/use-resource";
 import { api } from "@/lib/api";
 import { googleToken } from "@/lib/google-login";
+import { startApple } from "@/lib/apple-login";
 import { Field, Notice } from "@/components/ui";
 export function DeleteAccount({
   modal = false,
   onDeleted,
   onBusyChange,
+  initialError = "",
 }: {
   modal?: boolean;
+  initialError?: string;
   onDeleted?: () => void;
   onBusyChange?: (busy: boolean) => void;
 } = {}): React.JSX.Element {
   const { user, logout, loading } = useAuth();
-  const options = useResource<{ password: boolean; google: boolean }>(
-    user ? "me/account-deletion-options" : null,
-  );
+  const options = useResource<{
+    password: boolean;
+    google: boolean;
+    apple: boolean;
+  }>(user ? "me/account-deletion-options" : null);
   const [confirmation, setConfirmation] = useState("");
   const [password, setPassword] = useState("");
   const [checked, setChecked] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(initialError);
   async function remove(google = false): Promise<void> {
     if (
       !user ||
@@ -191,6 +196,30 @@ export function DeleteAccount({
                 onClick={() => void remove(true)}
               >
                 Confirmar con Google y eliminar
+              </button>
+            )}
+            {options.data?.apple && (
+              <button
+                type="button"
+                className="button secondary"
+                disabled={!ready || busy}
+                onClick={async () => {
+                  if (!user) return;
+                  setBusy(true);
+                  onBusyChange?.(true);
+                  setError("");
+                  try {
+                    await startApple({
+                      confirmation: modal ? user.email : confirmation,
+                    });
+                  } catch (e) {
+                    setError((e as Error).message);
+                    setBusy(false);
+                    onBusyChange?.(false);
+                  }
+                }}
+              >
+                Confirmar con Apple y eliminar
               </button>
             )}
             {!modal && (

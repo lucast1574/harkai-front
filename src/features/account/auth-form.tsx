@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { Field, Notice } from "@/components/ui";
 import { googleConfigured, googleToken } from "@/lib/google-login";
+import { startApple } from "@/lib/apple-login";
 
 function GoogleLogo(): React.JSX.Element {
   return (
@@ -37,12 +38,16 @@ function GoogleLogo(): React.JSX.Element {
 
 export function AuthForm({
   redirectTo = "/dashboard/profile",
+  appleAvailable = false,
+  initialError = "",
 }: {
   redirectTo?: string;
+  appleAvailable?: boolean;
+  initialError?: string;
 }): React.JSX.Element {
   const [register, setRegister] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(initialError);
   const { login, user } = useAuth();
   const router = useRouter();
 
@@ -111,7 +116,7 @@ export function AuthForm({
 
       <button
         type="button"
-        className="google-button"
+        className="social-auth-button"
         disabled={busy || !googleConfigured()}
         onClick={async () => {
           setBusy(true);
@@ -129,6 +134,35 @@ export function AuthForm({
         </span>
         <span>Continuar con Google</span>
       </button>
+
+      {appleAvailable && (
+        <button
+          type="button"
+          className="social-auth-button"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            setError("");
+            try {
+              await startApple({ next: redirectTo });
+            } catch (error) {
+              setError((error as Error).message);
+              setBusy(false);
+            }
+          }}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M17.05 12.54c.03 3.13 2.75 4.17 2.78 4.18-.02.08-.43 1.49-1.42 2.95-.86 1.26-1.75 2.51-3.15 2.54-1.38.03-1.82-.82-3.39-.82-1.58 0-2.07.79-3.38.85-1.35.05-2.38-1.36-3.25-2.61-1.77-2.56-3.13-7.23-1.31-10.39.9-1.57 2.52-2.56 4.27-2.59 1.33-.03 2.59.9 3.4.9.81 0 2.33-1.11 3.93-.95.67.03 2.56.27 3.77 2.04-.1.06-2.25 1.31-2.23 3.9ZM14.86 4.95c.72-.87 1.21-2.08 1.08-3.28-1.04.04-2.3.69-3.05 1.56-.67.77-1.26 2-1.1 3.18 1.16.09 2.35-.59 3.07-1.46Z" />
+          </svg>
+          <span>Continuar con Apple</span>
+        </button>
+      )}
 
       <div className="auth-divider">
         <span>o continúa con tu correo</span>

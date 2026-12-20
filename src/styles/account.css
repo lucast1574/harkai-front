@@ -121,7 +121,7 @@
   line-height: 1.55;
   color: var(--muted);
 }
-.google-button {
+.social-auth-button {
   width: 100%;
   min-height: 48px;
   padding: 10px 16px;
@@ -140,7 +140,8 @@
     background-color 150ms ease,
     transform 120ms ease;
 }
-.google-button:hover:not(:disabled) {
+.social-auth-button:focus-visible,
+.social-auth-button:hover:not(:disabled) {
   border-color: rgba(137, 223, 165, 0.45);
   background: rgba(255, 255, 255, 0.07);
 }

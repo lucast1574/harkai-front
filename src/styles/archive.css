@@ -384,7 +384,7 @@
   font-weight: 600;
 }
 .municipal-views button[aria-pressed="true"] {
-  color: var(--brand-green);
+  color: var(--accent-ink);
   background: var(--brand-green-soft);
 }
 .municipal-views button:hover,

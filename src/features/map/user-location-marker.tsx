@@ -16,8 +16,7 @@ export function UserLocationMarker({
         radius={compact ? Math.min(point.accuracy, 60) : point.accuracy}
         interactive={false}
         pathOptions={{
-          color: "#287ee6",
-          fillColor: "#287ee6",
+          className: "user-location-accuracy",
           fillOpacity: 0.07,
           weight: 1,
         }}

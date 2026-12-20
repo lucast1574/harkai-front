@@ -1,22 +1,21 @@
 .rail {
-  gap: 14px;
+  gap: 16px;
   padding: 24px 20px 20px;
 }
 .heading h1 {
-  font-size: 24px;
-  line-height: 1.18;
+  font-size: 26px;
+  line-height: 1.14;
   letter-spacing: -0.7px;
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: var(--ink);
 }
 .heading h1 span {
-  color: var(--brand-green);
+  color: var(--accent-ink);
 }
 .eyebrow {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: var(--brand-green);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-ink);
   display: block;
 }
 .settings {
@@ -46,8 +45,8 @@
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: rgba(137, 223, 165, 0.14);
-  color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -120,7 +119,7 @@
 }
 .settings :global(.location-button:hover:not(:disabled)) {
   border-color: var(--border-hover);
-  background: rgba(137, 223, 165, 0.08);
+  background: var(--accent-soft);
 }
 .summary {
   border: 1px solid var(--border);
@@ -137,13 +136,11 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #89dfa5;
-  box-shadow: 0 0 0 3px rgba(137, 223, 165, 0.16);
+  background: var(--accent-ink);
   flex-shrink: 0;
 }
 .active .summaryDot {
   background: #f59e0b;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
 }
 .summaryHeader > strong {
   font-size: 13.5px;
@@ -172,8 +169,6 @@
 .feedHeading h2 {
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
   color: var(--muted);
   margin: 0;
 }
@@ -202,7 +197,7 @@
 }
 .selected {
   border-color: var(--accent);
-  background: rgba(137, 223, 165, 0.08);
+  background: var(--accent-soft);
 }
 .reportTop {
   display: flex;
@@ -238,7 +233,7 @@
 }
 .confirmed {
   color: var(--accent-ink);
-  background: rgba(137, 223, 165, 0.12);
+  background: var(--accent-soft);
 }
 .pending {
   border: 1px solid var(--border);
@@ -261,7 +256,7 @@
 .emptyIcon {
   color: var(--accent);
   display: inline-flex;
-  background: rgba(137, 223, 165, 0.12);
+  background: var(--accent-soft);
   border-radius: 12px;
   padding: 10px;
   margin-bottom: 10px;
@@ -287,8 +282,8 @@
   font-weight: 600;
   padding: 11px 14px;
   border-radius: 12px;
-  background: rgba(137, 223, 165, 0.1);
-  border: 1px solid rgba(137, 223, 165, 0.25);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-hover);
   color: var(--accent-ink);
 }
 @media (max-width: 760px) {
@@ -338,7 +333,7 @@
   min-height: 42px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(137, 223, 165, 0.1);
+  background: var(--accent-soft);
   color: var(--accent-ink);
   font: inherit;
   font-size: 13px;
@@ -347,7 +342,7 @@
 }
 .locate:hover,
 .locate:focus-visible {
-  background: rgba(137, 223, 165, 0.18);
+  background: color-mix(in srgb, var(--brand-green) 18%, var(--surface));
   color: var(--ink);
   outline: none;
 }
@@ -358,7 +353,7 @@
 
 .locate,
 .zoneAction {
-  color: var(--brand-green);
+  color: var(--accent-ink);
   background: var(--brand-green-soft);
 }
 .locate:hover:not(:disabled),
@@ -366,7 +361,7 @@
   background: color-mix(in srgb, var(--brand-green) 16%, var(--surface));
 }
 .zonePin {
-  color: var(--brand-green);
+  color: var(--accent-ink);
   background: var(--brand-green-soft);
 }
 .settings[open] .zoneAction,

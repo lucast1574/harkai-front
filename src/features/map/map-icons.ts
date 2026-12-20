@@ -8,7 +8,7 @@ export const medicalIcon = divIcon({
 });
 export const userIcon = divIcon({
   className: "user-location-marker",
-  html: '<span class="user-location-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#267eff" stroke="white" stroke-width="4"/><circle cx="16" cy="16" r="4" fill="white"/></svg></span>',
+  html: '<span class="user-location-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="currentColor" stroke="white" stroke-width="4"/><circle cx="16" cy="16" r="4" fill="#071b30"/></svg></span>',
   iconSize: [32, 32],
   iconAnchor: [16, 16],
   popupAnchor: [0, -20],

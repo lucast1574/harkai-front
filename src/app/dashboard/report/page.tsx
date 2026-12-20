@@ -5,11 +5,10 @@ export default function Page(): React.JSX.Element {
   return (
     <section className="report-download">
       <div className="report-download-copy">
-        <span className="eyebrow">HAZTE PARTE DEL BARRIO</span>
         <h1>
           Reporta desde
           <br />
-          tu teléfono.
+          <span>tu teléfono.</span>
         </h1>
         <p>
           Lo que ves puede ayudar a alguien cerca. Comparte una alerta con
@@ -30,9 +29,6 @@ export default function Page(): React.JSX.Element {
         <small>Usa la misma cuenta en la web y en la app.</small>
       </div>
       <figure className="report-download-preview">
-        <span className="report-stage-word" aria-hidden="true">
-          CERCA.
-        </span>
         <div className="report-phone-stack">
           <div className="report-download-phone report-phone-back report-phone-left">
             <Image
@@ -56,6 +52,7 @@ export default function Page(): React.JSX.Element {
             <Image
               src="/app/mapa.webp"
               alt="Mapa de la app Harkai con reportes cercanos y datos de demostración"
+              loading="eager"
               width={650}
               height={1413}
               sizes="(max-width: 600px) 50vw, 280px"

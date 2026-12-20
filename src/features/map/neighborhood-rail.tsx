@@ -55,7 +55,7 @@ export function NeighborhoodRail({
     <aside className={`explore-rail ${styles.rail}`}>
       <header className={styles.heading}>
         <span className={styles.eyebrow}>
-          {institutional ? "VISTA MUNICIPAL" : "EL PULSO DE TU BARRIO"}
+          {institutional ? "Vista municipal" : "Mi zona"}
         </span>
         <h1>
           Qué pasa en <span>{name}</span>

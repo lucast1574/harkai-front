@@ -320,7 +320,7 @@
 }
 
 .business-success > svg {
-  color: var(--brand-green);
+  color: var(--accent-ink);
 }
 .business-map-popup .leaflet-popup-content-wrapper {
   padding: 0;
@@ -351,13 +351,13 @@
   height: 140px;
   max-height: 140px;
   object-fit: contain;
-  background: #101a24;
+  background: var(--navy);
 }
 .business-map-detail {
   padding: 24px;
 }
 .business-map-detail > span {
-  color: var(--brand-green);
+  color: var(--accent-ink);
   font-size: 12px;
   font-weight: 600;
 }
@@ -375,7 +375,7 @@
   color: #ffffff;
 }
 .business-map-symbol svg path:first-child {
-  fill: #89dfa5;
+  fill: var(--brand-green);
   stroke: #102a43;
 }
 

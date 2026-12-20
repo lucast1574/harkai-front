@@ -7,30 +7,26 @@
   align-items: center;
   gap: 10px;
   padding: 9px 13px 9px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(6, 19, 37, 0.9);
-  backdrop-filter: blur(12px);
-  color: #f0f6fc;
+  border-radius: 10px;
+  border: 1px solid var(--navy-line);
+  background: var(--navy);
+  color: var(--on-navy);
   font-size: 12.5px;
   font-weight: 600;
-  box-shadow: 0 8px 24px rgba(2, 12, 24, 0.28);
   cursor: pointer;
   transition:
     background-color 160ms ease,
-    border-color 160ms ease,
-    transform 120ms ease;
+    border-color 160ms ease;
 }
-.control:hover:not(:disabled) {
-  background: rgba(10, 27, 50, 0.96);
-  border-color: rgba(137, 223, 165, 0.45);
+.control:hover:not(:disabled),
+.control:focus-visible {
+  background: var(--navy-raised);
 }
 .active {
-  border-color: rgba(137, 223, 165, 0.65);
-  background: rgba(8, 28, 44, 0.94);
+  background: var(--navy-surface);
 }
 .icon {
-  color: #89dfa5;
+  color: var(--brand-green);
   flex-shrink: 0;
 }
 .label {
@@ -59,12 +55,12 @@
   transition: transform 160ms ease;
 }
 .active .track {
-  background: #89dfa5;
-  border-color: #89dfa5;
+  background: var(--brand-green);
+  border-color: var(--brand-green);
 }
 .active .thumb {
   transform: translateX(16px);
-  background: #061325;
+  background: var(--navy);
 }
 .control:disabled {
   opacity: 0.6;
@@ -85,8 +81,4 @@
   .control + :global(.map-legend) {
     max-width: calc(100% - 90px);
   }
-}
-
-.active .icon {
-  color: #89dfa5;
 }

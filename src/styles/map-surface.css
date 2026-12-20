@@ -1,14 +1,10 @@
 .zone-map,
 .point-map {
-  --map-outside: #edf2f0;
+  --map-outside: var(--bg);
   background: var(--map-outside);
 }
 .harkai-basemap {
-  filter: saturate(1.18) brightness(1.02) contrast(0.94);
-}
-html[data-theme="dark"] .zone-map,
-html[data-theme="dark"] .point-map {
-  --map-outside: #dce5e2;
+  filter: saturate(0.86);
 }
 .district-surroundings {
   display: none;
@@ -66,8 +62,13 @@ html[data-theme="dark"] .point-map {
   width: 11px;
   height: 11px;
 }
+.user-location-accuracy {
+  stroke: var(--accent-ink);
+  fill: var(--brand-green);
+}
 .user-location-symbol {
   display: block;
+  color: var(--brand-green);
   width: 32px;
   height: 32px;
 }
@@ -76,9 +77,9 @@ html[data-theme="dark"] .point-map {
   height: 100%;
 }
 .leaflet-tooltip.user-location-label {
-  background: #267eff;
+  background: var(--navy);
   border: 0;
-  color: white;
+  color: var(--on-navy);
   border-radius: 12px;
   padding: 5px 10px;
   font-weight: 700;
@@ -86,7 +87,7 @@ html[data-theme="dark"] .point-map {
   box-shadow: none;
 }
 .leaflet-tooltip-top.user-location-label:before {
-  border-top-color: #267eff;
+  border-top-color: var(--navy);
 }
 .location-detected {
   color: var(--muted);

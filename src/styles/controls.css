@@ -30,10 +30,12 @@
     background-color 160ms ease,
     border-color 160ms ease;
 }
-.button:hover:not(:disabled) {
+.button:hover:not(:disabled),
+.button:focus-visible:not(:disabled) {
   background: var(--accent-hover);
 }
-.button.secondary:hover:not(:disabled) {
+.button.secondary:hover:not(:disabled),
+.button.secondary:focus-visible:not(:disabled) {
   background: var(--surface-soft);
   border-color: var(--border-hover);
 }
@@ -51,6 +53,10 @@
   background: transparent;
   color: inherit;
   font-size: 12px;
+}
+.text-button:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .text-button:hover:not(:disabled) {
   color: var(--accent-ink);

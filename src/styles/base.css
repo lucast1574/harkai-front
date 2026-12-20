@@ -1,23 +1,29 @@
+/* Brand colors match the Harkai landing. Theme roles adapt them to each surface. */
 :root {
-  --brand-dot: #57d463;
-  --brand-green: #89dfa5;
-  --brand-green-soft: #e8f5ed;
-  --bg: #f3f6f8;
-  --surface-soft: #eaf0f5;
-  --input-bg: #f7f9fb;
-  --interaction: #207746;
-  --interaction-hover: #e8f5ed;
-  --accent-soft: #e8f5ed;
-  --accent-ink: #207746;
-  --border-hover: #89dfa5;
+  --navy: #071b30;
+  --navy-surface: #0a2033;
+  --navy-raised: #142f3c;
+  --on-navy: #edf4f7;
+  --navy-muted: #a7b7c7;
+  --navy-line: #ffffff1a;
+  --brand-green: #57d463;
+  --accent: var(--brand-green);
+  --accent-hover: #79e283;
+  --on-accent: var(--navy);
+
+  --bg: #edf4f7;
   --surface: #fff;
-  --ink: #0f2133;
-  --muted: #586b7d;
-  --border: #e1e7ec;
-  --accent: #89dfa5;
-  --accent-hover: #b1edc4;
-  --on-accent: #103322;
-  --navy: #061325;
+  --surface-soft: #e5eef3;
+  --input-bg: #f5f9fb;
+  --ink: var(--navy);
+  --muted: #4f6375;
+  --border: #d6e2e9;
+  --accent-ink: #1b6937;
+  --brand-green-soft: #e5f4e7;
+  --accent-soft: var(--brand-green-soft);
+  --interaction: var(--accent-ink);
+  --interaction-hover: var(--accent-soft);
+  --border-hover: color-mix(in srgb, var(--brand-green) 54%, var(--border));
 }
 *,
 *::before,
@@ -40,7 +46,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
   font-size: 15px;
   line-height: 1.6;
 }

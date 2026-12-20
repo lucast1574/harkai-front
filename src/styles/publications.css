@@ -186,7 +186,7 @@ html[data-theme="dark"] .publication-verification {
   font-size: 14px;
 }
 .district-chat-directory span {
-  color: var(--brand-green);
+  color: var(--accent-ink);
   font-size: 14px;
   font-weight: 650;
 }

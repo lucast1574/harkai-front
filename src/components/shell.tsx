@@ -45,7 +45,7 @@ const navigation: NavigationItem[] = [
     href: "/dashboard",
     label: "Mapa de mi zona",
     icon: Map,
-    section: "EXPLORAR",
+    section: "Explorar",
   },
   { href: "/dashboard/report", label: "Reportar", icon: Megaphone },
   { href: "/dashboard/my-businesses", label: "Ponte en el mapa", icon: Store },
@@ -67,7 +67,7 @@ const navigation: NavigationItem[] = [
     label: "Gestión municipal",
     icon: BarChart3,
     institutional: true,
-    section: "GESTIÓN",
+    section: "Gestión",
   },
   {
     href: "/dashboard/admin",
@@ -142,7 +142,7 @@ export function Shell({
               <span className="nav-section-label">{n.section}</span>
             )}
             <span className="nav-icon">
-              <n.icon size={20} />
+              <n.icon size={18} aria-hidden="true" />
             </span>
             <span className="nav-text">{n.label}</span>
           </Link>
@@ -154,10 +154,6 @@ export function Shell({
       <nav aria-label="Navegación principal">
         {renderLinks(navigation.filter((n) => !user || !n.utility))}
       </nav>
-      <div className="sidebar-purpose">
-        <span className="live-dot" />
-        <p>Red vecinal en todo el Perú.</p>
-      </div>
       <div className="sidebar-bottom">
         {user && (
           <nav aria-label="Soporte y asistencia">
@@ -184,16 +180,21 @@ export function Shell({
         Saltar al contenido
       </a>
       <aside className="sidebar">{content}</aside>
-      <button
-        className="menu-trigger"
-        aria-label="Abrir menú lateral"
-        onClick={() => dialog.current?.showModal()}
-      >
-        <Menu size={22} />
-      </button>
+      <header className="mobile-masthead">
+        <Brand />
+        <button
+          className="menu-trigger"
+          aria-label="Abrir menú lateral"
+          aria-haspopup="dialog"
+          onClick={() => dialog.current?.showModal()}
+        >
+          <Menu size={22} aria-hidden="true" />
+        </button>
+      </header>
       <dialog
         ref={dialog}
         className="mobile-sidebar"
+        aria-label="Navegación lateral"
         onClick={(e) => {
           if (e.target === dialog.current) close();
         }}

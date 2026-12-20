@@ -299,12 +299,12 @@
   border: 0;
   border-radius: 50%;
   background: var(--brand-green);
-  color: #103322;
+  color: var(--on-accent);
   cursor: pointer;
 }
 .sendButton:hover:not(:disabled),
 .sendButton:focus-visible {
-  background: #b1edc4;
+  background: var(--accent-hover);
   outline: none;
 }
 .sendButton:disabled {
@@ -341,7 +341,7 @@
   margin-bottom: 10px;
   border-radius: 12px;
   background: var(--bg);
-  color: var(--brand-green);
+  color: var(--accent-ink);
 }
 .replyPreview > div {
   flex: 1;

@@ -23,8 +23,8 @@
     margin-left: 0;
     padding: 30px 18px 90px;
   }
-  .menu-trigger {
-    display: block;
+  .mobile-masthead {
+    display: flex;
   }
   .report-grid,
   .two-columns {

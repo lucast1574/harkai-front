@@ -173,7 +173,7 @@ export default function ZoneMap({
             }}
           >
             {!onSelect && (
-              <Popup className="route-target" pane="popupPane">
+              <Popup className="route-target" pane="routeCard" autoPan={false}>
                 <strong>
                   {categories.find((c) => c.id === i.type)?.label || i.type}
                 </strong>

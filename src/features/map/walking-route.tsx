@@ -12,6 +12,12 @@ type Route = {
 };
 
 export function WalkingRoute({ selected }: { selected?: Point }) {
+  const map = useMap();
+  useEffect(() => {
+    // Keep destination cards outside the pane that moves with the streets.
+    if (!map.getPane("routeCard"))
+      map.createPane("routeCard", map.getContainer());
+  }, [map]);
   const origin = useUserLocation();
   const [popup, setPopup] = useState<Point>();
   useMapEvents({
@@ -72,9 +78,9 @@ function Path({ body }: { body: string }) {
           [85, 180],
         ]);
         const container = map.getContainer();
-        const preview = container
-          .closest(".map-stage")
-          ?.querySelector(".map-preview");
+        const preview =
+          container.querySelector(".route-target") ??
+          container.closest(".map-stage")?.querySelector(".map-preview");
         const bottom = preview
           ? container.getBoundingClientRect().bottom -
             preview.getBoundingClientRect().top +
@@ -111,12 +117,22 @@ function Path({ body }: { body: string }) {
           <Polyline
             positions={result.points}
             interactive={false}
-            pathOptions={{ color: "#ffffff", weight: 9 }}
+            pathOptions={{ color: "var(--walk-edge)", weight: 9 }}
           />
           <Polyline
             positions={result.points}
             interactive={false}
-            pathOptions={{ color: "#007e66", weight: 5 }}
+            pathOptions={{ color: "var(--walk-line)", weight: 6 }}
+          />
+          <Polyline
+            positions={result.points}
+            interactive={false}
+            pathOptions={{
+              color: "var(--walk-dot)",
+              weight: 2.5,
+              dashArray: "0 18",
+              lineCap: "round",
+            }}
           />
         </Pane>
       ) : null}

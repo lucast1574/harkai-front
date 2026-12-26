@@ -1,9 +1,12 @@
-.zone-map,
-.point-map {
-  --map-outside: var(--bg);
+.leaflet-container.zone-map,
+.leaflet-container.point-map {
+  --map-outside: #f2efe9;
+  --walk-edge: #fff;
+  --walk-line: #00775f;
+  --walk-dot: #baffea;
   background: var(--map-outside);
 }
-.harkai-basemap {
+.harkai-basemap .leaflet-tile {
   filter: saturate(0.86);
 }
 .district-surroundings {
@@ -206,7 +209,7 @@
 .medical-marker.police-marker:hover .medical-symbol, .medical-marker.police-marker:focus-visible .medical-symbol { background: #194c85; }
 .medical-marker.fire_station-marker:hover .medical-symbol, .medical-marker.fire_station-marker:focus-visible .medical-symbol { background: #934010; }
 
-html[data-theme="dark"] .harkai-basemap {
+html[data-theme="dark"] .harkai-basemap .leaflet-tile {
   filter: grayscale(1) invert(1) sepia(0.3) hue-rotate(165deg) brightness(1.45) contrast(0.8);
 }
 .walking-summary {
@@ -223,7 +226,45 @@ html[data-theme="dark"] .harkai-basemap {
   border-radius: 8px;
   pointer-events: none;
 }
-.map-stage:has(.map-preview) .walking-summary {
+.map-stage:has(.map-preview) .walking-summary,
+.zone-map:has(.route-target) .walking-summary {
   top: 76px;
   bottom: auto;
+}
+html[data-theme="dark"] .leaflet-container:is(.zone-map, .point-map) {
+  --map-outside: #292b2c;
+  --walk-edge: #08352f;
+  --walk-line: #51e5b5;
+  --walk-dot: #075346;
+}
+.zone-map .leaflet-routeCard-pane {
+  inset: auto 64px 24px 16px;
+  z-index: 700;
+  pointer-events: none;
+}
+.zone-map .route-target {
+  position: relative;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  pointer-events: auto;
+}
+.route-target .leaflet-popup-tip-container,
+.zone-map:has(.walking-summary) .user-location-label,
+.zone-map:has(.walking-summary) .business-map-tooltip,
+.map-stage:has(.route-target, .map-preview) .map-legend {
+  display: none;
+}
+.zone-map .route-target .leaflet-popup-content-wrapper {
+  max-height: min(180px, 32vh);
+  overflow: auto;
+  background: var(--surface);
+  color: var(--ink);
+}
+.zone-map .route-target .leaflet-popup-content {
+  min-width: 0;
+  max-width: calc(100% - 36px);
+  overflow-wrap: anywhere;
 }

@@ -26,11 +26,10 @@ export const SupportPlaceMarker = memo(function SupportPlaceMarker({
       zIndexOffset={200}
     >
       <Popup
-        pane="popupPane"
+        pane="routeCard"
+        autoPan={false}
         className="health-place-popup route-target"
         maxWidth={260}
-        autoPanPaddingTopLeft={[16, 64]}
-        autoPanPaddingBottomRight={[52, 72]}
       >
         <div className="health-place-card">
           <span className="health-place-kind">

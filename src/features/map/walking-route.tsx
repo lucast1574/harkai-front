@@ -71,8 +71,21 @@ function Path({ body }: { body: string }) {
           [-85, -180],
           [85, 180],
         ]);
+        const container = map.getContainer();
+        const preview = container
+          .closest(".map-stage")
+          ?.querySelector(".map-preview");
+        const bottom = preview
+          ? container.getBoundingClientRect().bottom -
+            preview.getBoundingClientRect().top +
+            32
+          : 88;
         map.stop().fitBounds(points, {
-          padding: [48, 88],
+          paddingTopLeft: [48, preview ? 130 : 88],
+          paddingBottomRight: [
+            48,
+            Math.min(bottom, container.clientHeight * 0.55),
+          ],
           maxZoom: 17,
           animate: false,
         });

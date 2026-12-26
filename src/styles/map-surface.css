@@ -223,3 +223,7 @@ html[data-theme="dark"] .harkai-basemap {
   border-radius: 8px;
   pointer-events: none;
 }
+.map-stage:has(.map-preview) .walking-summary {
+  top: 76px;
+  bottom: auto;
+}

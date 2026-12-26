@@ -205,3 +205,21 @@
 .fire_station-symbol { background: #b95016; }
 .medical-marker.police-marker:hover .medical-symbol, .medical-marker.police-marker:focus-visible .medical-symbol { background: #194c85; }
 .medical-marker.fire_station-marker:hover .medical-symbol, .medical-marker.fire_station-marker:focus-visible .medical-symbol { background: #934010; }
+
+html[data-theme="dark"] .harkai-basemap {
+  filter: grayscale(1) invert(1) sepia(0.3) hue-rotate(165deg) brightness(1.45) contrast(0.8);
+}
+.walking-summary {
+  position: absolute;
+  left: 16px;
+  bottom: 104px;
+  z-index: 650;
+  max-width: calc(100% - 96px);
+  padding: 8px 12px;
+  background: var(--navy);
+  color: var(--on-navy);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  pointer-events: none;
+}

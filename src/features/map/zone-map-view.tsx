@@ -49,10 +49,10 @@ export function ZoneMapView({
     selectedLongitude = selected?.longitude;
   useEffect(() => {
     if (selectedLatitude !== undefined && selectedLongitude !== undefined)
-      map.flyTo(
+      map.setView(
         [selectedLatitude, selectedLongitude],
         Math.max(14, map.getZoom()),
-        { duration: 0.5 },
+        { animate: false },
       );
   }, [selectedLatitude, selectedLongitude, map]);
   useEffect(() => {

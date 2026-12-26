@@ -27,7 +27,7 @@ export const SupportPlaceMarker = memo(function SupportPlaceMarker({
     >
       <Popup
         pane="popupPane"
-        className="health-place-popup"
+        className="health-place-popup route-target"
         maxWidth={260}
         autoPanPaddingTopLeft={[16, 64]}
         autoPanPaddingBottomRight={[52, 72]}

@@ -1,12 +1,7 @@
 "use client";
+import { MaporaTiles } from "./mapora-tiles";
 import { useEffect } from "react";
-import {
-  Circle,
-  MapContainer,
-  TileLayer,
-  useMap,
-  useMapEvents,
-} from "react-leaflet";
+import { Circle, MapContainer, useMap, useMapEvents } from "react-leaflet";
 import type { Point } from "@/lib/location";
 import "leaflet/dist/leaflet.css";
 function PointEvents({
@@ -81,12 +76,7 @@ export default function PointMap({
           [85, 180],
         ]}
       >
-        <TileLayer
-          className="harkai-basemap"
-          updateWhenIdle
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        />
+        <MaporaTiles />
         <PointEvents point={point} onChange={onChange} />
         {accuracy !== undefined && (
           <Circle

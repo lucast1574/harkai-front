@@ -1,4 +1,6 @@
 "use client";
+import { MaporaTiles } from "./mapora-tiles";
+import { WalkingRoute } from "./walking-route";
 import Link from "next/link";
 import { BusinessLayer } from "./business-layer";
 import type { Business } from "../business/business-contract";
@@ -11,7 +13,6 @@ import {
   CircleMarker,
   Pane,
   MapContainer,
-  TileLayer,
   Popup,
   useMap,
 } from "react-leaflet";
@@ -48,6 +49,10 @@ export default function ZoneMap({
   onSelect,
 }: ZoneMapProps): React.JSX.Element {
   const point = useUserLocation();
+  const selected =
+    incidents.find((i) => i.id === selectedId) ??
+    supportPlaces.find((p) => p.id === selectedId) ??
+    businesses.find((p) => p.id === selectedId);
   const bounds = area.geography
     ? geoJSON(area.geography.geometry).getBounds()
     : undefined;
@@ -79,23 +84,9 @@ export default function ZoneMap({
         [85, 180],
       ]}
     >
-      <ZoneMapView
-        area={area}
-        selected={
-          incidents.find((i) => i.id === selectedId) ||
-          supportPlaces.find((p) => p.id === selectedId)
-        }
-      />
-      <TileLayer
-        className="harkai-basemap"
-        keepBuffer={2}
-        updateWhenIdle
-        updateWhenZooming
-        maxNativeZoom={19}
-        maxZoom={19}
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      />
+      <ZoneMapView area={area} selected={selected} />
+      <WalkingRoute selected={selected} />
+      <MaporaTiles />
       <MapControls />
       {area.geography && (
         <GeoJSON
@@ -182,7 +173,7 @@ export default function ZoneMap({
             }}
           >
             {!onSelect && (
-              <Popup pane="popupPane">
+              <Popup className="route-target" pane="popupPane">
                 <strong>
                   {categories.find((c) => c.id === i.type)?.label || i.type}
                 </strong>

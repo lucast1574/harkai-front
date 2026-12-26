@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Pane, Polyline, useMap, useMapEvents } from "react-leaflet";
+import type { Popup } from "leaflet";
+import { fitRoutePopup } from "./fit-route-popup";
 import { api } from "@/lib/api";
 import type { Point } from "@/lib/location";
 import { useUserLocation } from "@/lib/use-area";
@@ -12,25 +14,22 @@ type Route = {
 };
 
 export function WalkingRoute({ selected }: { selected?: Point }) {
-  const map = useMap();
-  useEffect(() => {
-    // Keep destination cards outside the pane that moves with the streets.
-    if (!map.getPane("routeCard"))
-      map.createPane("routeCard", map.getContainer());
-  }, [map]);
   const origin = useUserLocation();
-  const [popup, setPopup] = useState<Point>();
+  const [popup, setPopup] = useState<Popup>();
   useMapEvents({
     popupopen({ popup }) {
       const position = popup.getLatLng();
       if (position && popup.options.className?.includes("route-target"))
-        setPopup({ latitude: position.lat, longitude: position.lng });
+        setPopup(popup);
     },
     popupclose() {
       setPopup(undefined);
     },
   });
-  const target = popup ?? selected;
+  const position = popup?.getLatLng();
+  const target = position
+    ? { latitude: position.lat, longitude: position.lng }
+    : selected;
   if (!target) return null;
   if (!origin || origin.accuracy > 250)
     return (
@@ -44,10 +43,10 @@ export function WalkingRoute({ selected }: { selected?: Point }) {
       longitude,
     })),
   });
-  return <Path key={body} body={body} />;
+  return <Path key={body} body={body} popup={popup} />;
 }
 
-function Path({ body }: { body: string }) {
+function Path({ body, popup }: { body: string; popup?: Popup }) {
   const map = useMap();
   const [result, setResult] = useState<{
     points: [number, number][];
@@ -77,10 +76,11 @@ function Path({ body }: { body: string }) {
           [-85, -180],
           [85, 180],
         ]);
+        if (popup && fitRoutePopup(map, popup, points)) return;
         const container = map.getContainer();
-        const preview =
-          container.querySelector(".route-target") ??
-          container.closest(".map-stage")?.querySelector(".map-preview");
+        const preview = container
+          .closest(".map-stage")
+          ?.querySelector(".map-preview");
         const bottom = preview
           ? container.getBoundingClientRect().bottom -
             preview.getBoundingClientRect().top +
@@ -106,7 +106,7 @@ function Path({ body }: { body: string }) {
       map.setMinZoom(previousZoom);
       if (previousBounds) map.setMaxBounds(previousBounds);
     };
-  }, [body, map]);
+  }, [body, map, popup]);
   return (
     <>
       {result?.points.length ? (

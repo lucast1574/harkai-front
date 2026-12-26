@@ -93,3 +93,13 @@ test("negative pixel cells work and invalid coordinates cannot enter the map ind
   assert.equal(groups.length, 1);
   assert.equal(groups[0].places[0].id, "a");
 });
+
+test("fitting a route keeps the open destination outside neighboring clusters", () => {
+  const places = ["a", "b", "c"].map((id) => place(id, "hospital", 12, 10));
+  const index = createSupportMapIndex(places, 13, project, "b");
+  const groups = visibleSupportGroups(index, { x: 0, y: 0 }, { x: 50, y: 50 });
+  assert.deepEqual(
+    groups.map((g) => g.places.map((p) => p.id)),
+    [["a", "c"], ["b"]],
+  );
+});

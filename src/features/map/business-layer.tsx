@@ -30,11 +30,7 @@ export function BusinessLayer({
           <Tooltip direction="top" className="business-map-tooltip">
             {point.name}
           </Tooltip>
-          <Popup
-            pane="routeCard"
-            autoPan={false}
-            className="business-map-popup route-target"
-          >
+          <Popup pane="popupPane" className="business-map-popup route-target">
             <BusinessPreview key={point.media_id || point.id} point={point} />
           </Popup>
         </Marker>

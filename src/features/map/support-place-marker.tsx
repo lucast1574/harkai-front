@@ -8,8 +8,10 @@ import { placeKind } from "../support/place-kind";
 import type { SupportPlace } from "../support/contracts";
 export const SupportPlaceMarker = memo(function SupportPlaceMarker({
   place,
+  onPopupChange,
 }: {
   place: SupportPlace;
+  onPopupChange: (id?: string) => void;
 }): React.JSX.Element {
   // A new position array makes React Leaflet move the marker and update its
   // popup, which can pan the map and trigger another viewport render.
@@ -24,10 +26,13 @@ export const SupportPlaceMarker = memo(function SupportPlaceMarker({
       alt={`${placeKind(place.kind).label}: ${place.name}`}
       title={`${placeKind(place.kind).label}: ${place.name}`}
       zIndexOffset={200}
+      eventHandlers={{
+        popupopen: () => onPopupChange(place.id),
+        popupclose: () => onPopupChange(),
+      }}
     >
       <Popup
-        pane="routeCard"
-        autoPan={false}
+        pane="popupPane"
         className="health-place-popup route-target"
         maxWidth={260}
       >

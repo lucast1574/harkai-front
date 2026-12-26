@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { Pane, useMap } from "react-leaflet";
 import {
   createSupportMapIndex,
@@ -14,6 +14,7 @@ export function SupportPlaceLayer({
   places: SupportPlace[];
 }): React.JSX.Element {
   const map = useMap();
+  const [openId, setOpenId] = useState<string>();
   const subscribe = useCallback(
     (listener: () => void) => {
       map.on("moveend zoomend resize", listener);
@@ -32,10 +33,13 @@ export function SupportPlaceLayer({
   const zoom = map.getZoom();
   const index = useMemo(
     () =>
-      createSupportMapIndex(places, zoom, (place) =>
-        map.project([place.latitude, place.longitude], zoom),
+      createSupportMapIndex(
+        places,
+        zoom,
+        (place) => map.project([place.latitude, place.longitude], zoom),
+        openId,
       ),
-    [places, zoom, map],
+    [places, zoom, map, openId],
   );
   const groups = visibleSupportGroups(
     index,
@@ -49,6 +53,7 @@ export function SupportPlaceLayer({
           <SupportPlaceMarker
             key={group.places[0].id}
             place={group.places[0]}
+            onPopupChange={setOpenId}
           />
         ) : (
           <SupportPlaceCluster key={group.key} group={group} />

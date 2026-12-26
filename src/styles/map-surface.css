@@ -237,34 +237,54 @@ html[data-theme="dark"] .leaflet-container:is(.zone-map, .point-map) {
   --walk-line: #51e5b5;
   --walk-dot: #075346;
 }
-.zone-map .leaflet-routeCard-pane {
-  inset: auto 64px 24px 16px;
-  z-index: 700;
-  pointer-events: none;
-}
-.zone-map .route-target {
-  position: relative;
-  inset: auto !important;
-  transform: none !important;
-  margin: 0;
-  width: fit-content;
-  max-width: 100%;
-  pointer-events: auto;
-}
-.route-target .leaflet-popup-tip-container,
 .zone-map:has(.walking-summary) .user-location-label,
 .zone-map:has(.walking-summary) .business-map-tooltip,
+.map-stage:has(.route-target) .map-preview,
 .map-stage:has(.route-target, .map-preview) .map-legend {
   display: none;
 }
-.zone-map .route-target .leaflet-popup-content-wrapper {
-  max-height: min(180px, 32vh);
-  overflow: auto;
+.zone-map .route-target .leaflet-popup-content-wrapper,
+.zone-map .route-target .leaflet-popup-tip {
   background: var(--surface);
   color: var(--ink);
 }
 .zone-map .route-target .leaflet-popup-content {
-  min-width: 0;
-  max-width: calc(100% - 36px);
   overflow-wrap: anywhere;
+  max-height: min(420px, 54vh);
+  overflow: auto;
+  scrollbar-width: none;
+}
+.zone-map .health-place-card {
+  gap: 8px;
+}
+.zone-map .health-place-photo {
+  height: clamp(80px, 14vh, 132px);
+}
+.zone-map .health-place-kind {
+  color: var(--muted);
+  padding-right: 20px;
+}
+.zone-map .health-place-actions {
+  border-color: var(--border);
+}
+.zone-map .route-target:not(.business-map-popup) a.leaflet-popup-close-button {
+  top: 6px;
+  right: 6px;
+  color: var(--ink);
+}
+.route-target[data-side="below"] .leaflet-popup-tip-container {
+  top: -18px;
+  rotate: 180deg;
+}
+.route-target:is([data-side="left"], [data-side="right"]) .leaflet-popup-tip-container {
+  top: 50%;
+  margin-top: -10px;
+}
+.route-target[data-side="left"] .leaflet-popup-tip-container {
+  left: calc(100% + 9px);
+  rotate: -90deg;
+}
+.route-target[data-side="right"] .leaflet-popup-tip-container {
+  left: -9px;
+  rotate: 90deg;
 }

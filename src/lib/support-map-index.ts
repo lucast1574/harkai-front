@@ -15,6 +15,7 @@ export function createSupportMapIndex(
   places: SupportPlace[],
   zoom: number,
   project: (place: SupportPlace) => Pixel,
+  openId?: string,
 ): SupportMapIndex {
   const cells = new Map<string, Map<string, SupportMapGroup>>();
   for (const place of places) {
@@ -24,7 +25,9 @@ export function createSupportMapIndex(
     const cellKey = `${Math.floor(pixel.x / CELL_SIZE)}:${Math.floor(pixel.y / CELL_SIZE)}`;
     let cell = cells.get(cellKey);
     if (!cell) cells.set(cellKey, (cell = new Map()));
-    const key = zoom >= 16 ? place.id : `${place.kind}:${cellKey}`;
+    // Keep the open marker mounted when fitting a long route zooms out.
+    const key =
+      zoom >= 16 || place.id === openId ? place.id : `${place.kind}:${cellKey}`;
     let group = cell.get(key);
     if (!group) {
       group = { key, places: [], position: [0, 0] };

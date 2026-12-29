@@ -1,3 +1,4 @@
+import { StoreRevenue } from "@/features/admin/store-revenue";
 import Link from "next/link";
 import { Store, Users as UsersIcon, Wallet, Building2 } from "lucide-react";
 import { MunicipalInbox } from "@/features/municipal/municipal-inbox";
@@ -46,18 +47,21 @@ export default async function Page({
         {section === "businesses" && <BusinessReview embedded />}
         {section === "users" && <Users embedded />}
         {section === "revenue" && (
-          <section className="panel">
-            <h2>Ganancias</h2>
-            <Notice>
-              Los nuevos negocios aprobados se activan con un pago único de
-              US$5 por punto, procesado por Stripe desde la web.
-            </Notice>
-            <p className="muted">
-              El detalle de pagos, comisiones, reembolsos y depósitos se consulta
-              en la cuenta de Stripe configurada para Harkai. Los negocios con
-              acceso gratuito anterior conservan ese acceso.
-            </p>
-          </section>
+          <>
+            <StoreRevenue />
+            <section className="panel">
+              <h2>Pagos web con Stripe</h2>
+              <Notice>
+                En la web, los negocios aprobados se activan con un pago único
+                de US$5 por punto.
+              </Notice>
+              <p className="muted">
+                El detalle de pagos, comisiones, reembolsos y depósitos se
+                consulta en la cuenta de Stripe configurada para Harkai. Los
+                negocios con acceso gratuito anterior conservan ese acceso.
+              </p>
+            </section>
+          </>
         )}
       </div>
     </Access>
